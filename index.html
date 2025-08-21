@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Broiler Form</title>
+<style>
+  /* Body and Background */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #acb6e5);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background 0.5s;
+  }
+
+  /* Form Card */
+  form {
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 600px;
+    transition: transform 0.3s;
+    position: relative;
+  }
+
+  form:hover {
+    transform: translateY(-5px);
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 26px;
+  }
+
+  .two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-group {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  label {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: #aaa;
+    font-size: 14px;
+    pointer-events: none;
+    transition: all 0.2s;
+    background: #fff;
+    padding: 0 4px;
+  }
+
+  input:focus + label,
+  input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 8px;
+    font-size: 12px;
+    color: #4a90e2;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"] {
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  input[type="date"]:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 8px rgba(74,144,226,0.3);
+    outline: none;
+  }
+
+  input[readonly] {
+    background-color: #f0f0f0;
+    color: #333;
+    font-weight: bold;
+  }
+
+  .error-msg {
+    color: red;
+    font-size: 12px;
+    margin-top: 2px;
+    display: none;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #4a90e2;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button[type="submit"]:hover {
+    background: #357ab8;
+    transform: scale(1.05);
+  }
+
+  /* Negative net weight highlight */
+  #net_weight.negative {
+    border: 2px solid red;
+    color: red;
+  }
+
+  /* Shake animation */
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+  }
+
+  .shake {
+    animation: shake 0.4s;
+  }
+
+  @media (max-width: 600px) {
+    .two-columns {
+      grid-template-columns: 1fr;
+    }
+    form {
+      padding: 25px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<form id="entryForm">
+  <h2>Broiler Entry Form</h2>
+  <div class="two-columns">
+    <div class="form-group">
+      <input type="date" name="date" required placeholder=" ">
+      <label>Date</label>
+    </div>
+    <div class="form-group">
+      <input type="text" name="driverName" required placeholder=" ">
+      <label>Driver Name</label>
+    </div>
+    <div class="form-group">
+      <input type="text" name="coDriver" required placeholder=" ">
+      <label>Co-driver / Load man</label>
+    </div>
+    <div class="form-group">
+      <input type="number" name="loadmanCount" required placeholder=" ">
+      <label>How many Loadman</label>
+    </div>
+    <div class="form-group">
+      <input type="number" name="boxCount" required placeholder=" ">
+      <label>How many Boxes</label>
+    </div>
+    <div class="form-group">
+      <input type="text" name="formName" required placeholder=" ">
+      <label>Form Name</label>
+    </div>
+    <div class="form-group">
+      <input type="text" name="formPlace" required placeholder=" ">
+      <label>Form Place</label>
+    </div>
+    <div class="form-group">
+      <input type="text" name="partyName" required placeholder=" ">
+      <label>Party Name</label>
+    </div>
+    <div class="form-group">
+      <input type="text" name="partyPlace" required placeholder=" ">
+      <label>Party Place</label>
+    </div>
+    <div class="form-group">
+      <input type="number" step="0.01" id="total_weight" name="totalWeight" required placeholder=" ">
+      <label>Total Weight</label>
+      <div class="error-msg" id="total-error">Invalid value</div>
+    </div>
+    <div class="form-group">
+      <input type="number" step="0.01" id="empty_weight" name="empty" required placeholder=" ">
+      <label>Empty</label>
+      <div class="error-msg" id="empty-error">Invalid value</div>
+    </div>
+    <div class="form-group">
+      <input type="number" step="0.01" id="net_weight" name="netWeight" readonly placeholder=" ">
+      <label>Net Weight</label>
+    </div>
+  </div>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+const totalInput = document.getElementById("total_weight");
+const emptyInput = document.getElementById("empty_weight");
+const netInput = document.getElementById("net_weight");
+
+function calcNet() {
+  const total = parseFloat(totalInput.value) || 0;
+  const empty = parseFloat(emptyInput.value) || 0;
+  const net = total - empty;
+  netInput.value = net.toFixed(2);
+  // Highlight negative net weight
+  if(net < 0) {
+    netInput.classList.add("negative");
+  } else {
+    netInput.classList.remove("negative");
+  }
+}
+
+totalInput.addEventListener("input", calcNet);
+emptyInput.addEventListener("input", calcNet);
+
+document.getElementById("entryForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const formData = Object.fromEntries(new FormData(form));
+
+  // Validation
+  let valid = true;
+  if(isNaN(formData.totalWeight) || formData.totalWeight < 0) {
+    document.getElementById("total-error").style.display = "block";
+    valid = false;
+  } else {
+    document.getElementById("total-error").style.display = "none";
+  }
+
+  if(isNaN(formData.empty) || formData.empty < 0) {
+    document.getElementById("empty-error").style.display = "block";
+    valid = false;
+  } else {
+    document.getElementById("empty-error").style.display = "none";
+  }
+
+  if(!valid){
+    form.classList.add("shake");
+    setTimeout(()=> form.classList.remove("shake"), 400);
+    return;
+  }
+
+  formData.totalWeight = parseFloat(formData.totalWeight);
+  formData.empty = parseFloat(formData.empty);
+  formData.netWeight = parseFloat(formData.netWeight);
+  formData.loadmanCount = Number(formData.loadmanCount);
+  formData.boxCount = Number(formData.boxCount);
+
+  const res = await fetch("/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(formData)
+  });
+
+  const data = await res.json();
+  alert(data.message || "Saved!");
+  form.reset();
+  netInput.value = "";
+});
+</script>
+</body>
+</html>
